@@ -1,0 +1,368 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Ribeye;
+    margin: 0;
+    padding: 0;
+}
+
+.container{
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contenido-texto{
+    text-align: center;
+}
+
+h1{font-size: 40px;}
+h2{font-size: 25px;}
+h3{font-size: 20px;}
+p{font-size: 15px;}
+
+button{
+    background-color: #27a893;
+    border-radius: 15px;
+    padding: 10px 20px;
+    color: white;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+    margin: 15px;
+    border: none;
+}
+
+button:hover{
+    background-color: #1a7364;
+    cursor: pointer;
+}
+
+textarea{
+    width: 200px;
+    max-width: 400px;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+
+a{
+    padding: 5px 12px;
+    text-decoration: none;
+    color: #000000;
+    font-weight: bold;
+}
+
+a:hover{
+    color: #27a893;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+header{
+    display: flex;
+    flex-direction: column;
+    background-color: #98d9ce;
+    align-items: center;
+}
+
+header h2{
+    font-weight: bold;
+    color: #27a893;
+    text-decoration: underline;
+    font-family: astros;
+    margin: 20px 25px;
+}
+
+header nav{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding-bottom: 25px;
+}
+
+#hero{
+    background-image: linear-gradient(
+        0deg,
+         rgba(0, 0, 0, 0.5),
+          rgba(0, 0, 0, 0.5)
+    ), url('../static/img/programando.png') ;
+    display: flex;
+    flex-direction: column;
+    background-size: cover;
+    background-position: center center;
+    height: 100vh;
+    margin: 0;
+    color: white;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+#cursos{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    height: 90vh;
+}
+
+#cursos img{
+    display: none;
+    border-radius: 15px;
+    height: 200px;
+    width: 350px;
+}
+
+#mis_proyectos{
+    background-color: #01493d;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+}
+
+#mis_proyectos img{
+    display: none;
+    border-radius: 15px;
+    height: 200px;
+    width: 350px;
+}
+
+#estudios{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+}
+
+#estudios img{
+    display: none;
+    border-radius: 15px;
+    height: 200px;
+    width: 350px;
+}
+
+#contacta{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+}
+
+.contenedor-email{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+}
+
+#contacta h2{
+    margin-top: 20px;
+}
+
+#contacta form{
+    text-align: left;
+    max-width: 300px;
+}
+
+#contacta input{
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 15px;
+    width: 250px;
+    border-width: 1px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.login{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    height: 110vh;
+    color: white;
+    background-image: linear-gradient(
+        0deg,
+         rgba(0, 0, 0, 0.5),
+          rgba(0, 0, 0, 0.5)
+    ), url('../static/img/fondo-login.jpg') ;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.login-form{
+    display: flex;
+    background-color: rgba(255, 255, 255, 0.886);
+    border-radius: 15px;
+    margin: 10px;
+    padding: 15px;
+    color: black;
+    flex-direction: column;
+    text-align: center;
+
+}
+
+.login-form input{
+    border-radius: 10px;
+    padding: 10px;
+    border-width: 1px;
+    margin-top: 20px;
+}
+
+.login-form button{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#registrar {
+    display: none;
+}
+
+#login {
+    display: flex;
+}
+
+.google{
+    height: 20px;
+    width: 20px;
+    margin: 5px;
+}
+
+#error{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    height: 100vh;
+    color: white;
+    background-image: linear-gradient(
+        0deg,
+         rgba(0, 0, 0, 0.5),
+          rgba(0, 0, 0, 0.5)
+    ), url('../static/img/fondo.png') ;
+    background-size: cover;
+    background-position: center center;
+}
+
+#menu {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border-right: 1px solid #343434;
+    max-width: 300px;
+}
+
+#menu h4{
+    margin: 0px;
+    color: #505050
+}
+
+#icon_menu{
+    display: flex;
+    flex-direction: row;
+    margin-right: 0px;
+    margin-top: 0px;
+    justify-content: space-between;
+}
+
+#icon_menu button{
+    width: 40px;
+    height: 40px;
+    padding: 0px;
+}
+
+ul {
+    list-style: none;
+    margin: 10px;
+    padding: 0px;
+}
+
+ul img {
+    width: 20px;
+    height: 20px;
+    color: black;
+}
+
+li {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+footer{
+    background-color: #27a893;
+    text-align: center;
+    padding: 10px;
+}
+
+@media (min-width: 720px){
+    .contenido-texto{
+        text-align: left;
+        flex: 1;
+    }
+
+    .img{
+        flex: 1;
+        margin-top: 0;
+        margin-left: 20px;
+    }
+
+    header{
+        position: fixed;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    header nav{
+        flex-direction: row;
+        text-align: center;
+        padding-bottom: 0px;
+        padding-right: 20px;
+    }
+
+    #cursos{
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    #cursos img{
+        display: block;
+    }
+
+    #mis_proyectos{
+        display: flex;
+        flex-direction: row;
+    }
+
+    #mis_proyectos img{
+        display: block;
+    }
+
+    #estudios{
+        display: flex;
+        flex-direction: row;
+    }
+
+    #estudios img{
+        display: block;
+    }
+}

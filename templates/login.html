@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <link rel="shortcut icon" href="../static/img/login.png" type="image/x-icon">
+    <title>Login</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <header>
+        <h2>Proyecto Informatica</h2>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/#mis_proyectos">Mis proyectos</a>
+            <a href="/#estudios">Mis estudios</a>
+            <a href="/contacto">Contacta conmigo</a>
+            <a href="/login">Unete</a>
+        </nav>
+    </header>
+    <main>
+        <section class="login" id="registrar">
+            <h1></h1>
+            <h3></h3>
+            <form class="login-form" action="/registro" method="post">
+                <h3>Regístrate</h3>
+
+                <input
+                    type="text"
+                    name="usuario"
+                    placeholder="Usuario"
+                    minlength="3"
+                    maxlength="30"
+                    required
+                >
+
+                <input
+                    type="email"
+                    name="correo"
+                    placeholder="Correo electrónico"
+                    maxlength="254"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="contrasena"
+                    placeholder="Contraseña"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit">Registrarse</button>
+
+                <button type="button" onclick="iniciarGoogle()">
+                    <img src="/static/img/google.png" class="google" alt="">
+                    Registrarse con Google
+                </button>
+
+                <a href="/login" onclick="mostrarFormulario('/login'); return false;">
+                    Ya tengo una cuenta
+                </a>
+            </form>
+        </section>
+        <section class="login" id="login">
+            <h1></h1>
+            <h3></h3>
+            <form class="login-form" action="/login" method="post">
+                <h3>Iniciar sesión</h3>
+
+                <input
+                    type="text"
+                    name="identificador"
+                    placeholder="Usuario o correo electrónico"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="contrasena"
+                    placeholder="Contraseña"
+                    required
+                >
+
+                <button type="submit">Iniciar sesión</button>
+
+                <button type="button" onclick="iniciarGoogle()">
+                    <img src="/static/img/google.png" class="google" alt="">
+                    Seguir con Google
+                </button>
+
+                <a href="/registro" onclick="mostrarFormulario('/registro'); return false;">
+                    No tengo cuenta
+                </a>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <a href="/contacto">
+            <button id="contacto" onclick="contacto()">Contacta conmigo</button>
+        </a>
+        <p>&copy; 2026 Proyecto Informatica. Todos los derechos reservados.</p>
+    </footer>
+    <script src="/static/script.js"></script>
+</body>
+</html>

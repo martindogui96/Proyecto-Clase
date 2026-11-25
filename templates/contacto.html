@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <link rel="shortcut icon" href="../static/img/contacto.png" type="image/x-icon">
+    <title>Contacto</title>
+</head>
+<body>
+    <header>
+        <h2>Proyecto Informatica</h2>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/#mis_proyectos">Mis proyectos</a>
+            <a href="/#estudios">Mis estudios</a>
+            <a href="/contacto">Contacta conmigo</a>
+            <a href="/login">Unete</a>
+        </nav>
+    </header>
+    <main>
+        <section id="contacta">
+            <div class="contenedor-email">
+                <h2></h2>
+                <h2></h2>
+                <h2>Enviar Correo Electronico</h2>
+                <!-- El formulario enviará los datos a la ruta /enviar-email usando el mé   todo POST -->
+                <form onsubmit="abrirCorreo(event)">
+        
+                    <div class="email">
+                        <label for="destino">Para:</label>
+                        <!-- 'disabled' hace que el usuario no pueda borrar ni cambiar el correo -->
+                        <input type="email" id="destino" value="doguim96@gmail.com" disabled>
+                    </div>
+                    <div class="email">
+                        <label for="asunto">Asunto:</label>
+                        <input type="text" id="asunto" name="asunto" placeholder="Escribe el asunto..." required>
+                    </div>
+                    <div class="email">
+                        <label for="mensaje">Mensaje:</label><br>
+                        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aqui..." required></textarea>
+                    </div>
+                    <div class="email">
+                        <button onclick="enviar_email()" type="submit">Enviar Email</button>
+                    </div>
+                </form>
+                <h2>Numero de Telefono</h2>
+                <h3>+34 666 666 666</h3>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <a href="/contacto">
+            <button id="contacto" onclick="contacto()">Contacta conmigo</button>
+        </a>
+        <p>&copy; 2026 Proyecto Informatica. Todos los derechos reservados.</p>
+    </footer>
+    <script src="../static/script.js"></script>
+</body>
+</html>
