@@ -4,6 +4,7 @@ import json
 import urllib.request
 import urllib.error
 import ssl
+from dotenv import load_dotenv
 
 load_dotenv()
 
