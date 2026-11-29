@@ -6,17 +6,17 @@ import urllib.error
 import ssl
 
 # 1. Obtener la API Key
-API_KEY = os.getenv("GEMINI_API_KEY")
+API_KEY = ("AQ.Ab8RN6JYly-ZGKsvaMjU7HtnmUhy_BTDiFn1FfkK8kaMSbmbyA")
 
 if not API_KEY:
     print("ERROR: No se encuentra la API Key")
     exit()
 
 # 2. Configurar el modelo
-MODELO = "gemini-3.5-flash"
+MODELO = "gemini-3.1-flash-lite"
 
 URL = (
-    "https://generativelanguage.googleapis.com/v1beta/"
+    "https://generativelanguage.googleapis.com/v1beta/models/"
     + MODELO
     + ":generateContent"
 )
