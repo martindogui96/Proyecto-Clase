@@ -6,7 +6,11 @@ import urllib.error
 import ssl
 
 # 1. Obtener la API Key
+<<<<<<< HEAD
 API_KEY = ("AQ.Ab8RN6JYly-ZGKsvaMjU7HtnmUhy_BTDiFn1FfkK8kaMSbmbyA")
+=======
+API_KEY = ("GEMINI-API")
+>>>>>>> cac32d2b7e093649cb75e8493b11c5fe7b314d52
 
 if not API_KEY:
     print("ERROR: No se encuentra la API Key")
