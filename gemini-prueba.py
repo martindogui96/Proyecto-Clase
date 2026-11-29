@@ -5,9 +5,11 @@ import urllib.request
 import urllib.error
 import ssl
 
+load_dotenv()
+
 # 1. Obtener la API Key
 
-API_KEY = ("AQ.Ab8RN6JYly-ZGKsvaMjU7HtnmUhy_BTDiFn1FfkK8kaMSbmbyA")
+API_KEY = os.getenv("GEMINI_API_KEY")
 
 if not API_KEY:
     print("ERROR: No se encuentra la API Key")
