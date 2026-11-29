@@ -31,7 +31,7 @@ datos = {
         {
             "parts": [
                 {
-                    "text": "Hola Gemini. Estoy creando una web llamada Proyecto Clase. Preséntate brevemente."
+                    "text": "Hola Gemini. Explicame lo que es el plasma"
                 }
             ]
         }
