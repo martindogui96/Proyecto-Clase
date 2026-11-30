@@ -6,7 +6,6 @@ import urllib.error
 import ssl
 from dotenv import load_dotenv
 
-load_dotenv()
 
 # 1. Obtener la API Key
 

@@ -12,6 +12,7 @@ import html
 import json
 from http.cookies import SimpleCookie
 from urllib.parse import urlsplit, parse_qs
+from gemini import preguntar_gemini
 
 # =========================================================
 # 1. CONFIGURACIÓN
@@ -194,7 +195,8 @@ class MiServidor(http.server.SimpleHTTPRequestHandler):
             "/login": "login.html",
             "/login.html": "login.html",
             "/registro": "login.html",
-            "/registro.html": "login.html"
+            "/registro.html": "login.html",
+            "/home": "home.html"
         }
 
         if ruta_actual in paginas:
@@ -262,9 +264,90 @@ class MiServidor(http.server.SimpleHTTPRequestHandler):
         ruta = urlsplit(self.path).path.lower()
 
         if ruta not in (
-            "/registro", "/login", "/cerrar-sesion", "/google-login"
+            "/registro", "/login", "/cerrar-sesion", "/google-login", "/asking"
         ):
             self.send_error(404, "Ruta no encontrada")
+            return
+
+        # ---------------- ASISTENTE ORVIAN ----------------
+
+        if ruta == "/preguntando":
+
+            # Comprobar que el usuario ha iniciado sesión
+            usuario = self.obtener_usuario_sesion()
+
+            if not usuario:
+                self.responder_json(
+                    False,
+                    "Debes iniciar sesión para utilizar Orvian.",
+                    401
+                )
+                return
+
+            # Recibir la pregunta en formato JSON
+            longitud = int(self.headers.get("Content-Length", "0"))
+
+            if longitud <= 0 or longitud > 10_000:
+                self.responder_json(
+                    False,
+                    "La pregunta está vacía o es demasiado larga.",
+                    400
+                )
+                return
+
+            try:
+                cuerpo = self.rfile.read(longitud).decode("utf-8")
+                datos = json.loads(cuerpo)
+
+                mensaje = datos.get("mensaje", "").strip()
+
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                self.responder_json(
+                    False,
+                    "No se ha podido interpretar la pregunta.",
+                    400
+                )
+                return
+
+            if not isinstance(mensaje, str) or not mensaje:
+                self.responder_json(
+                    False,
+                    "Escribe una pregunta.",
+                    400
+                )
+                return
+
+            # Consultar a Gemini
+            try:
+                respuesta = preguntar_gemini(mensaje)
+
+                contenido = json.dumps(
+                    {
+                        "correcto": True,
+                        "respuesta": respuesta
+                    },
+                    ensure_ascii=False
+                ).encode("utf-8")
+
+                self.send_response(200)
+                self.send_header(
+                    "Content-Type",
+                    "application/json; charset=utf-8"
+                )
+                self.send_header(
+                    "Content-Length",
+                    str(len(contenido))
+                )
+                self.end_headers()
+                self.wfile.write(contenido)
+
+            except Exception as error:
+                self.responder_json(
+                    False,
+                    str(error),
+                    500
+                )
+
             return
 
         # Cerrar sesión

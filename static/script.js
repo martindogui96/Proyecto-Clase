@@ -160,3 +160,20 @@ async function recibirGoogle(respuesta) {
         alert("Ha ocurrido un error al conectar con Google.");
     }
 }
+
+async function enviarMensaje(mensaje) {
+
+    const respuesta = await fetch("/asking", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            mensaje: mensaje
+        })
+    });
+
+    const datos = await respuesta.json();
+
+    console.log(datos);
+}

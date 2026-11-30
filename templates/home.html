@@ -7,7 +7,65 @@
     <link rel="stylesheet" href="../static/style.css">
     <link rel="shortcut icon" href="../static/img/home.png" type="image/x-icon">
     <title>Orvian</title>
+    <script src="../static/script.js" defer></script>
 </head>
+<script>
+    const pregunta = document.getElementById("pregunta");
+    const botonEnviar = document.getElementById("boton_enviar");
+    const conversacion = document.getElementById("conversacion");
+
+    async function enviarPregunta() {
+        const mensaje = pregunta.value.trim();
+
+        if (mensaje === "") {
+            return;
+        }
+
+        // Mostrar la pregunta del usuario
+        const mensajeUsuario = document.createElement("p");
+        mensajeUsuario.textContent = "Tú: " + mensaje;
+        conversacion.appendChild(mensajeUsuario);
+
+        // Limpiar el input
+        pregunta.value = "";
+
+        try {
+            const respuesta = await fetch("/preguntando", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    mensaje: mensaje
+                })
+            });
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(datos.error || "Error al conectar con Orvian");
+            }
+
+            // Mostrar la respuesta de Gemini
+            const mensajeOrvian = document.createElement("p");
+            mensajeOrvian.textContent = "Orvian: " + datos.respuesta;
+            conversacion.appendChild(mensajeOrvian);
+
+        } catch (error) {
+            const mensajeError = document.createElement("p");
+            mensajeError.textContent = "Error: " + error.message;
+            conversacion.appendChild(mensajeError);
+        }
+    }
+
+    botonEnviar.addEventListener("click", enviarPregunta);
+
+    pregunta.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            enviarPregunta();
+        }
+    });
+</script>
 <body id="body">
     <nav id="menu">
         <div id="icon_menu">
@@ -39,11 +97,14 @@
         <div class="Bienvenido">
             <h1 class="Bienvenido">Bienvenido a <br><span class="Orvian">Orvian</span></h1>
         </div>
+        <div id="conversacion"></div>
         <div class="chat">
-            <input type="text" placeholder="Pregunta a Orvian"">
+            <input type="text" id="pregunta" placeholder="Pregunta a Orvian">
             <div class="botones">
                 <button>Añadir</button>
-                <button type="submit"><img id="enviar" src="../static/img/enviar.png" alt="Enviar"></button>
+                <button type="button" id="boton_enviar">
+                    <img id="enviar" src="../static/img/enviar.png" alt="Enviar">
+                </button>
             </div>
         </div>
     </main>
