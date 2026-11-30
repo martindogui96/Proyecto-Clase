@@ -196,7 +196,8 @@ class MiServidor(http.server.SimpleHTTPRequestHandler):
             "/login.html": "login.html",
             "/registro": "login.html",
             "/registro.html": "login.html",
-            "/home": "home.html"
+            "/home": "home.html",
+            "/orvian": "home.html"
         }
 
         if ruta_actual in paginas:
@@ -269,9 +270,27 @@ class MiServidor(http.server.SimpleHTTPRequestHandler):
             self.send_error(404, "Ruta no encontrada")
             return
 
-        # ---------------- ASISTENTE ORVIAN ----------------
+        # Cerrar sesión
+        if ruta == "/cerrar-sesion":
+            cookies = SimpleCookie()
+            cookies.load(self.headers.get("Cookie", ""))
 
-        if ruta == "/preguntando":
+            if "sesion" in cookies:
+                token = cookies["sesion"].value
+                self.server.sesiones.pop(token, None)
+
+            self.send_response(303)
+            self.send_header(
+                "Set-Cookie",
+                "sesion=; Max-Age=0; Path=/; "
+                "HttpOnly; SameSite=Lax"
+            )
+            self.send_header("Location", "/login")
+            self.end_headers()
+            return
+
+        # ---------------- ASISTENTE ORVIAN ----------------
+        if ruta == "/asking":
 
             # Comprobar que el usuario ha iniciado sesión
             usuario = self.obtener_usuario_sesion()
@@ -284,10 +303,14 @@ class MiServidor(http.server.SimpleHTTPRequestHandler):
                 )
                 return
 
-            # Recibir la pregunta en formato JSON
-            longitud = int(self.headers.get("Content-Length", "0"))
+            # Comprobar el tamaño de la petición
+            try:
+                longitud = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                self.responder_json(False, "Petición no válida.", 400)
+                return
 
-            if longitud <= 0 or longitud > 10_000:
+            if longitud <= 0 or longitud > 10000:
                 self.responder_json(
                     False,
                     "La pregunta está vacía o es demasiado larga.",
@@ -295,13 +318,22 @@ class MiServidor(http.server.SimpleHTTPRequestHandler):
                 )
                 return
 
+            # Leer y procesar el JSON
             try:
                 cuerpo = self.rfile.read(longitud).decode("utf-8")
                 datos = json.loads(cuerpo)
 
-                mensaje = datos.get("mensaje", "").strip()
+                if not isinstance(datos, dict):
+                    raise ValueError()
 
-            except (UnicodeDecodeError, json.JSONDecodeError):
+                mensaje = datos.get("mensaje", "")
+
+                if not isinstance(mensaje, str):
+                    raise ValueError()
+
+                mensaje = mensaje.strip()
+
+            except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
                 self.responder_json(
                     False,
                     "No se ha podido interpretar la pregunta.",
@@ -309,15 +341,11 @@ class MiServidor(http.server.SimpleHTTPRequestHandler):
                 )
                 return
 
-            if not isinstance(mensaje, str) or not mensaje:
-                self.responder_json(
-                    False,
-                    "Escribe una pregunta.",
-                    400
-                )
+            if not mensaje:
+                self.responder_json(False, "Escribe una pregunta.", 400)
                 return
 
-            # Consultar a Gemini
+            # Enviar la pregunta a Gemini
             try:
                 respuesta = preguntar_gemini(mensaje)
 
@@ -339,37 +367,21 @@ class MiServidor(http.server.SimpleHTTPRequestHandler):
                     str(len(contenido))
                 )
                 self.end_headers()
+
                 self.wfile.write(contenido)
 
             except Exception as error:
+                print("ERROR ORVIAN:", error)
+
                 self.responder_json(
                     False,
-                    str(error),
+                    "No se ha podido obtener una respuesta de Gemini.",
                     500
                 )
 
             return
 
-        # Cerrar sesión
-        if ruta == "/cerrar-sesion":
-            cookies = SimpleCookie()
-            cookies.load(self.headers.get("Cookie", ""))
-
-            if "sesion" in cookies:
-                token = cookies["sesion"].value
-                self.server.sesiones.pop(token, None)
-
-            self.send_response(303)
-            self.send_header(
-                "Set-Cookie",
-                "sesion=; Max-Age=0; Path=/; "
-                "HttpOnly; SameSite=Lax"
-            )
-            self.send_header("Location", "/login")
-            self.end_headers()
-            return
-
-                    # ---------------- INICIO DE SESIÓN CON GOOGLE ----------------
+        # ---------------- INICIO DE SESIÓN CON GOOGLE ----------------
 
         if ruta == "/google-login":
             datos = self.obtener_datos_formulario()

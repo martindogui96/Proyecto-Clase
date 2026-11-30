@@ -3,12 +3,12 @@ import json
 import urllib.request
 import urllib.error
 import ssl
+
 from dotenv import load_dotenv
 
 
 # Cargar las variables del archivo .env
 load_dotenv()
-
 
 # Obtener la API Key
 API_KEY = os.getenv("GEMINI_API_KEY")
@@ -28,7 +28,7 @@ def preguntar_gemini(pregunta):
     if not API_KEY:
         raise Exception("No se encuentra la API Key de Gemini.")
 
-    # Preparar la pregunta
+    # Preparar los datos
     datos = {
         "contents": [
             {
@@ -41,7 +41,6 @@ def preguntar_gemini(pregunta):
         ]
     }
 
-    # Convertir los datos a JSON
     datos_json = json.dumps(datos).encode("utf-8")
 
     # Configurar SSL
@@ -61,6 +60,7 @@ def preguntar_gemini(pregunta):
 
     # Enviar la petición
     try:
+
         with urllib.request.urlopen(
             peticion,
             timeout=60,
@@ -71,10 +71,11 @@ def preguntar_gemini(pregunta):
                 respuesta.read().decode("utf-8")
             )
 
-        # Obtener la respuesta
+        # Obtener la respuesta de Gemini
         candidatos = resultado.get("candidates", [])
 
         if candidatos:
+
             partes = candidatos[0].get("content", {}).get("parts", [])
 
             textos = [
@@ -89,8 +90,15 @@ def preguntar_gemini(pregunta):
         raise Exception("Gemini no ha devuelto ninguna respuesta.")
 
     except urllib.error.HTTPError as error:
+
         detalle = error.read().decode("utf-8", errors="replace")
-        raise Exception(f"Error HTTP {error.code}: {detalle}")
+
+        raise Exception(
+            f"Error HTTP {error.code}: {detalle}"
+        )
 
     except urllib.error.URLError as error:
-        raise Exception(f"Error de conexión: {error.reason}")
+
+        raise Exception(
+            f"Error de conexión: {error.reason}"
+        )
