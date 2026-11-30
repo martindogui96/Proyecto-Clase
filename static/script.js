@@ -162,18 +162,92 @@ async function recibirGoogle(respuesta) {
 }
 
 async function enviarMensaje(mensaje) {
+    try {
+        const respuesta = await fetch("/asking", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                mensaje: mensaje
+            })
+        });
 
-    const respuesta = await fetch("/asking", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            mensaje: mensaje
-        })
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(datos.mensaje || "Error al conectar con Orvian");
+        }
+
+        return datos.respuesta;
+
+    } catch (error) {
+        console.error("Error al enviar el mensaje:", error);
+        throw error;
+    }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    const pregunta = document.getElementById("pregunta");
+    const botonEnviar = document.getElementById("boton_enviar");
+    const conversacion = document.getElementById("conversacion");
+
+    if (!pregunta || !botonEnviar || !conversacion) {
+        console.error("No se han encontrado los elementos del chat.");
+        return;
+    }
+
+    async function enviarPregunta() {
+
+        const mensaje = pregunta.value.trim();
+
+        if (!mensaje) return;
+
+        // Mostrar mensaje del usuario
+        const mensajeUsuario = document.createElement("p");
+        mensajeUsuario.textContent = "Tú: " + mensaje;
+        conversacion.appendChild(mensajeUsuario);
+
+        // Limpiar el campo
+        pregunta.value = "";
+
+        // Desactivar botón mientras responde Gemini
+        botonEnviar.disabled = true;
+
+        // Mostrar mensaje de espera
+        const mensajeOrvian = document.createElement("p");
+        mensajeOrvian.textContent = "Orvian está pensando...";
+        conversacion.appendChild(mensajeOrvian);
+
+        try {
+
+            // Enviar pregunta a Gemini
+            const respuesta = await enviarMensaje(mensaje);
+
+            // Mostrar respuesta
+            mensajeOrvian.textContent = "Orvian: " + respuesta;
+
+        } catch (error) {
+
+            mensajeOrvian.textContent = "Error: " + error.message;
+
+        } finally {
+
+            botonEnviar.disabled = false;
+            pregunta.focus();
+
+        }
+    }
+
+    // Evento del botón
+    botonEnviar.addEventListener("click", enviarPregunta);
+
+    // Enviar también pulsando Enter
+    pregunta.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            enviarPregunta();
+        }
     });
 
-    const datos = await respuesta.json();
-
-    console.log(datos);
-}
+});
