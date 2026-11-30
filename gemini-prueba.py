@@ -31,7 +31,7 @@ datos = {
         {
             "parts": [
                 {
-                    "text": "Hola Gemini. Explicame lo que es el plasma"
+                    "text": "que temperatura va ha hacer mañan aen vitoria gasteiz"
                 }
             ]
         }

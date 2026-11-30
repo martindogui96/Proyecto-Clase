@@ -3,3 +3,13 @@ __pycache__/
 *.pyc
 venv/
 .venv/
+
+# Bases de datos
+usuarios.db
+*.db
+
+# Variables de entorno
+.env
+
+# Entornos virtuales
+.venv/
