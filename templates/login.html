@@ -25,37 +25,14 @@
             <h3></h3>
             <form class="login-form" action="/registro" method="post">
                 <h3>Regístrate</h3>
-
-                <input
-                    type="text"
-                    name="usuario"
-                    placeholder="Usuario"
-                    minlength="3"
-                    maxlength="30"
-                    required
-                >
-
-                <input
-                    type="email"
-                    name="correo"
-                    placeholder="Correo electrónico"
-                    maxlength="254"
-                    required
-                >
-
-                <input
-                    type="password"
-                    name="contrasena"
-                    placeholder="Contraseña"
-                    minlength="8"
-                    required
-                >
-
-                <button type="submit">Registrarse</button>
-
+                <p>Para registrarte, necesita una <br> cuenta de Google o de GitHub</p>
                 <button type="button" onclick="iniciarGoogle()">
                     <img src="/static/img/google.png" class="google" alt="">
                     Registrarse con Google
+                </button>
+                <button type="button" onclick="iniciarGITHUB()">
+                    <img src="/static/img/logotipo-de-github.png" class="google" alt="">
+                    Registrarse con GitHub
                 </button>
 
                 <a href="/login" onclick="mostrarFormulario('/login'); return false;">
@@ -68,26 +45,14 @@
             <h3></h3>
             <form class="login-form" action="/login" method="post">
                 <h3>Iniciar sesión</h3>
-
-                <input
-                    type="text"
-                    name="identificador"
-                    placeholder="Usuario o correo electrónico"
-                    required
-                >
-
-                <input
-                    type="password"
-                    name="contrasena"
-                    placeholder="Contraseña"
-                    required
-                >
-
-                <button type="submit">Iniciar sesión</button>
-
+                <p>Para iniciar sesión, necesita una <br> cuenta de Google o de GitHub</p>
                 <button type="button" onclick="iniciarGoogle()">
                     <img src="/static/img/google.png" class="google" alt="">
                     Seguir con Google
+                </button>
+                <button type="button" onclick="iniciarGITHUB()">
+                    <img src="/static/img/logotipo-de-github.png" class="google" alt="">
+                    Seguir con GitHub
                 </button>
 
                 <a href="/registro" onclick="mostrarFormulario('/registro'); return false;">
