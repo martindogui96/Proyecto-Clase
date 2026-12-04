@@ -23,15 +23,16 @@ function abrirCorreo(event) {
     window.location.href = enlaceMailto;
 }
 
-// =====================================================
+ // =====================================================
 // INICIO DE SESIÓN CON GOOGLE
 // =====================================================
 
 const CLIENT_ID = "123991874534-cniv247qkpevmjvpfci33k4tj9tonuq0.apps.googleusercontent.com";
 
 function iniciarGoogle() {
+
     if (!window.google || !google.accounts) {
-        alert("Google todavía no se ha cargado. Inténtalo de nuevo.");
+        console.error("Google Identity Services no está disponible.");
         return;
     }
 
@@ -40,12 +41,35 @@ function iniciarGoogle() {
         callback: recibirGoogle
     });
 
-    google.accounts.id.prompt();
+    const opciones = {
+        type: "standard",
+        theme: "filled_black",
+        size: "large",
+        text: "continue_with",
+        shape: "pill",
+        logo_alignment: "left",
+        width: 250,
+        locale: "es"
+    };
+
+    const login = document.getElementById("google-login");
+    const registro = document.getElementById("google-register");
+
+    if (login) {
+        google.accounts.id.renderButton(login, opciones);
+    }
+
+    if (registro) {
+        google.accounts.id.renderButton(registro, opciones);
+    }
 }
 
 async function recibirGoogle(respuesta) {
+
     try {
+
         const datos = new URLSearchParams();
+
         datos.append("credential", respuesta.credential);
 
         const resultado = await fetch("/google-login", {
@@ -59,17 +83,23 @@ async function recibirGoogle(respuesta) {
         const respuestaServidor = await resultado.json();
 
         if (!resultado.ok || !respuestaServidor.correcto) {
-            alert(respuestaServidor.mensaje || "No se pudo iniciar sesión con Google.");
+            alert(respuestaServidor.mensaje || "Error al iniciar sesión.");
             return;
         }
 
-        window.location.href = "/home";
+        window.location.replace("/home");
 
     } catch (error) {
-        console.error("Error con Google:", error);
-        alert("Ha ocurrido un error al conectar con Google.");
+
+        console.error("Error Google:", error);
+
+        alert("No se ha podido conectar con Google.");
+
     }
 }
+
+// Esperar a que Google esté cargado.
+window.addEventListener("load", iniciarGoogle);
 
 // =====================================================
 // CHAT DE ORVIAN
