@@ -359,19 +359,15 @@ class MiServidor(http.server.SimpleHTTPRequestHandler):
             "/contacto": "contacto.html",
             "/contacto.html": "contacto.html",
             "/login": "login.html",
-            "/login.html": "login.html"
+            "/login.html": "login.html",
+            "/home": "home.html"
         }
 
         if ruta_actual in ("/registro", "/registro.html"):
             self.redirigir("/login")
             return
 
-        # Home y alias de Orvian requieren una sesión activa.
-        if ruta_actual in ("/home", "/orvian"):
-            if not self.obtener_usuario_sesion():
-                self.redirigir("/login")
-                return
-            ruta_html = os.path.join("templates", "home.html")
+
             if not os.path.isfile(ruta_html):
                 self.send_error(404, "No se encuentra home.html")
                 return

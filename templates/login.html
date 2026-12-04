@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Ribeye&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../static/style.css">
     <link rel="shortcut icon" href="../static/img/login.png" type="image/x-icon">
     <title>Login</title>
@@ -26,10 +27,10 @@
                 <h3>Regístrate</h3>
                 <p>Para registrarte, necesita una <br> cuenta de Google o de GitHub</p>
                 <div id="google-register" class="google-login"></div>
-                <a href="/github-login" class="boton-github">
+                <button type="button" onclick="iniciarGITHUB()">
                     <img src="/static/img/logotipo-de-github.png" class="google" alt="">
                     Registrarse con GitHub
-                </a>
+                </button>
 
                 <a href="/login" onclick="mostrarFormulario('/login'); return false;">
                     Ya tengo una cuenta
