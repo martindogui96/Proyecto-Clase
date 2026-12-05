@@ -23,8 +23,8 @@ function abrirCorreo(event) {
     window.location.href = enlaceMailto;
 }
 
- // =====================================================
-// INICIO DE SESIÓN CON GOOGLE
+// =====================================================
+// INICIO DE SESIÓN
 // =====================================================
 
 function mostrarFormulario(ruta) {
@@ -120,6 +120,10 @@ window.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+// =====================================================
+// INICIO DE SESIÓN CON GOOGLE
+// =====================================================
+
 const CLIENT_ID = "123991874534-cniv247qkpevmjvpfci33k4tj9tonuq0.apps.googleusercontent.com";
 
 function iniciarGoogle() {
@@ -196,9 +200,9 @@ async function recibirGoogle(respuesta) {
     }
 }
 
-
 // Esperar a que Google esté cargado.
 window.addEventListener("load", iniciarGoogle);
+
 // =====================================================
 // CHAT DE ORVIAN
 // =====================================================
@@ -209,13 +213,10 @@ async function enviarMensaje(mensaje) {
 
         const respuesta = await fetch("/asking", {
             method: "POST",
-
             credentials: "same-origin",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify({
                 mensaje: mensaje
             })
@@ -242,7 +243,12 @@ async function enviarMensaje(mensaje) {
     }
 }
 
+// =====================================================
+// INTERFAZ DEL CHAT
+// =====================================================
+
 window.addEventListener("DOMContentLoaded", () => {
+
     const pregunta = document.getElementById("pregunta");
     const botonEnviar = document.getElementById("boton_enviar");
     const conversacion = document.getElementById("conversacion");
@@ -252,43 +258,66 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     async function enviarPregunta() {
+
+        const mensaje = pregunta.value.trim();
+
+        if (!mensaje) return;
+
+        // Ocultar bienvenida
         const bienvenida = document.querySelector(".Bienvenido");
 
         if (bienvenida) {
             bienvenida.style.display = "none";
         }
 
-        const mensaje = pregunta.value.trim();
+        // Mensaje del usuario
+        const mensajeUsuario = document.createElement("div");
+        mensajeUsuario.classList.add("mensaje", "mensaje-usuario");
+        mensajeUsuario.textContent = mensaje;
 
-        if (!mensaje) return;
-
-        const mensajeUsuario = document.createElement("p");
-        mensajeUsuario.textContent = "Tú: " + mensaje;
         conversacion.appendChild(mensajeUsuario);
 
         pregunta.value = "";
         botonEnviar.disabled = true;
 
-        const mensajeOrvian = document.createElement("p");
+        // Mensaje de Orvian
+        const mensajeOrvian = document.createElement("div");
+        mensajeOrvian.classList.add("mensaje", "mensaje-orvian");
         mensajeOrvian.textContent = "Orvian está pensando...";
+
         conversacion.appendChild(mensajeOrvian);
 
+        conversacion.scrollTop = conversacion.scrollHeight;
+
         try {
+
             const respuesta = await enviarMensaje(mensaje);
-            mensajeOrvian.textContent = "Orvian: " + respuesta;
+
+            mensajeOrvian.textContent = respuesta;
+
         } catch (error) {
+
             mensajeOrvian.textContent = "Error: " + error.message;
+
         } finally {
+
             botonEnviar.disabled = false;
             pregunta.focus();
+
+            conversacion.scrollTop = conversacion.scrollHeight;
+
         }
     }
 
     botonEnviar.addEventListener("click", enviarPregunta);
 
     pregunta.addEventListener("keydown", event => {
+
         if (event.key === "Enter") {
+            event.preventDefault();
             enviarPregunta();
         }
+
     });
+
 });

@@ -523,7 +523,7 @@ class MiServidor(http.server.SimpleHTTPRequestHandler):
                 print("ERROR ORVIAN:", error)
                 self.responder_json(
                     False,
-                    "No se ha podido obtener una respuesta de Gemini.",
+                    "No se ha podido obtener una respuesta de Orvian.",
                     500
                 )
             return

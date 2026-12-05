@@ -336,15 +336,6 @@ li {
     color: #27a893;
 }
 
-#conversacion{
-    display: flex;
-    flex-direction: column;
-    margin: 30px;
-    max-height: 500px;
-    align-items: center;
-    text-align: center;
-    justify-content: center;
-}
 
 .chat{
     position: fixed;
@@ -382,6 +373,67 @@ li {
     width: 20px;
     height: 20px;
 }
+
+/* =================================
+   MENSAJES DEL CHAT - ORVIAN
+================================= */
+
+/* Contenedor de conversación */
+#conversacion {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 50px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    max-height: 475px;
+}
+
+/* Estilo general de las burbujas */
+.mensaje {
+    display: block;
+    width: fit-content;
+    max-width: 65%;
+    padding: 11px 16px;
+    border-radius: 16px;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    animation: aparecerMensaje 0.2s ease;
+}
+
+/* Mensajes del usuario */
+.mensaje-usuario {
+    align-self: flex-end;
+    background-color: #27a893;
+    color: #000000;
+    border-bottom-right-radius: 4px;
+    margin-left: auto;
+}
+
+/* Mensajes de Orvian */
+.mensaje-orvian {
+    align-self: flex-start;
+    background-color: #252b30;
+    color: #f1f1f1;
+    border-bottom-left-radius: 4px;
+    margin-right: auto;
+}
+
+/* Animación de aparición */
+@keyframes aparecerMensaje {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 
 footer{
     background-color: #27a893;
