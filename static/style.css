@@ -339,12 +339,11 @@ li {
 #conversacion{
     display: flex;
     flex-direction: column;
-    margin-bottom: 125px;
-    margin: 50px;
+    margin: 30px;
+    max-height: 500px;
     align-items: center;
     text-align: center;
     justify-content: center;
-    margin-top: 20px;
 }
 
 .chat{
