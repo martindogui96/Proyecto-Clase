@@ -267,6 +267,7 @@ header nav{
     padding: 20px;
     border-right: 1px solid #343434;
     max-width: 400px;
+    position: fixed;
 }
 
 #menu h4{

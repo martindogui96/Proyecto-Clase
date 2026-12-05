@@ -204,12 +204,18 @@ window.addEventListener("load", iniciarGoogle);
 // =====================================================
 
 async function enviarMensaje(mensaje) {
+
     try {
+
         const respuesta = await fetch("/asking", {
             method: "POST",
+
+            credentials: "same-origin",
+
             headers: {
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify({
                 mensaje: mensaje
             })
@@ -217,15 +223,22 @@ async function enviarMensaje(mensaje) {
 
         const datos = await respuesta.json();
 
+        console.log("Respuesta de Orvian:", datos);
+
         if (!respuesta.ok) {
-            throw new Error(datos.mensaje || "Error al conectar con Orvian");
+            throw new Error(
+                datos.mensaje || "Error al conectar con Orvian"
+            );
         }
 
         return datos.respuesta;
 
     } catch (error) {
+
         console.error("Error al enviar el mensaje:", error);
+
         throw error;
+
     }
 }
 

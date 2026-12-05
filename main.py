@@ -264,11 +264,27 @@ class MiServidor(http.server.SimpleHTTPRequestHandler):
         return valores[0].strip() if valores else ""
 
     def obtener_usuario_sesion(self):
+
         cookies = SimpleCookie()
+
         cookies.load(self.headers.get("Cookie", ""))
+
         if "sesion" not in cookies:
+            print("DEBUG: No se ha recibido la cookie sesion")
             return None
-        return self.server.sesiones.get(cookies["sesion"].value)
+
+        token = cookies["sesion"].value
+
+        usuario = self.server.sesiones.get(token)
+
+        if not usuario:
+            print("DEBUG: Cookie recibida, pero sesión inexistente")
+            print("DEBUG: Sesiones activas:", len(self.server.sesiones))
+            return None
+
+        print("DEBUG: Sesión reconocida:", usuario)
+
+        return usuario
 
     def crear_sesion_y_redirigir(self, usuario, destino="/home"):
         token = secrets.token_urlsafe(32)
