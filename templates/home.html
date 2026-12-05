@@ -16,8 +16,18 @@
         </div>
         <h4>Principal</h4>
         <ul>
-            <li><a href=""><img src="../static/img/chat.png"><p class="menu">Asistente IA</p></a></li>
-            <li><a href=""><img src="../static/img/explorar.png"><p class="menu">Explorar</p></a></li>
+            <li>
+                <a href="#" id="abrir-ia">
+                    <img src="../static/img/chat.png">
+                    <p class="menu">Asistente IA</p>
+                </a>
+            </li>
+            <li>
+                <a href="#" id="abrir-explorador">
+                    <img src="../static/img/explorar.png">
+                    <p class="menu">Explorar</p>
+                </a>
+            </li>
             <li><a href=""><img src="../static/img/historial.png"><p class="menu">Historial</p></a></li>
         </ul>
         <h4>Desarrollo</h4>
@@ -51,7 +61,37 @@
                 </div>
             </div>
         </div>
-        <div id="explorador"></div>
+        <div id="explorador">
+
+            <div class="navegador-barra">
+
+                <button id="navegador-atras" title="Atrás">←</button>
+
+                <button id="navegador-adelante" title="Adelante">→</button>
+
+                <button id="navegador-recargar" title="Recargar">↻</button>
+
+                <input
+                    type="text"
+                    id="navegador-url"
+                    placeholder="Introduce una dirección web..."
+                >
+
+                <button id="navegador-ir">Ir</button>
+
+            </div>
+
+            <div class="navegador-contenido">
+
+                <iframe
+                    id="navegador-frame"
+                    src="about:blank"
+                    title="Navegador de Orvian">
+                </iframe>
+
+            </div>
+
+        </div>
     </main>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="../static/script.js" defer></script>

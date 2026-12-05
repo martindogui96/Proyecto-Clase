@@ -347,3 +347,147 @@ window.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+// =====================================
+// NAVEGADOR DE ORVIAN
+// =====================================
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    const main = document.getElementById("main");
+
+    const abrirIA = document.getElementById("abrir-ia");
+    const abrirExplorador = document.getElementById("abrir-explorador");
+
+    const urlInput = document.getElementById("navegador-url");
+    const botonIr = document.getElementById("navegador-ir");
+
+    const botonAtras = document.getElementById("navegador-atras");
+    const botonAdelante = document.getElementById("navegador-adelante");
+    const botonRecargar = document.getElementById("navegador-recargar");
+
+    const frame = document.getElementById("navegador-frame");
+
+    if (
+        !main || !abrirIA || !abrirExplorador ||
+        !urlInput || !botonIr || !frame
+    ) return;
+
+    // Cambiar entre IA y explorador
+
+    abrirIA.addEventListener("click", (event) => {
+        event.preventDefault();
+        main.classList.remove("explorando");
+    });
+
+    abrirExplorador.addEventListener("click", (event) => {
+        event.preventDefault();
+        main.classList.add("explorando");
+    });
+
+    // Historial de direcciones introducidas
+
+    let historial = [];
+    let posicionHistorial = -1;
+
+    // Navegar a una dirección
+
+    function navegar() {
+
+        let direccion = urlInput.value.trim();
+
+        if (!direccion) return;
+
+        // Si parece una búsqueda y no una URL,
+        // buscarla en Google.
+
+        if (!direccion.includes(".") && !direccion.includes("localhost")) {
+            direccion = "https://www.google.com/search?q=" +
+                encodeURIComponent(direccion);
+        } else {
+            if (!/^https?:\/\//i.test(direccion)) {
+                direccion = "https://" + direccion;
+            }
+        }
+
+        // Validar dirección
+
+        try {
+            const url = new URL(direccion);
+
+            if (!["http:", "https:"].includes(url.protocol)) {
+                throw new Error("Dirección no permitida");
+            }
+
+            direccion = url.href;
+
+        } catch {
+            alert("Introduce una dirección web válida.");
+            return;
+        }
+
+        // Eliminar historial posterior si navegamos hacia atrás
+        historial = historial.slice(0, posicionHistorial + 1);
+
+        historial.push(direccion);
+        posicionHistorial++;
+
+        cargarPagina(direccion);
+    }
+
+    // Cargar página
+
+    function cargarPagina(direccion) {
+        frame.src = direccion;
+        urlInput.value = direccion;
+    }
+
+    // Botón Ir
+
+    botonIr.addEventListener("click", navegar);
+
+    // Enter para navegar
+
+    urlInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            navegar();
+        }
+    });
+
+    // Atrás
+
+    if (botonAtras) {
+        botonAtras.addEventListener("click", () => {
+
+            if (posicionHistorial > 0) {
+                posicionHistorial--;
+
+                cargarPagina(historial[posicionHistorial]);
+            }
+
+        });
+    }
+
+    // Adelante
+
+    if (botonAdelante) {
+        botonAdelante.addEventListener("click", () => {
+
+            if (posicionHistorial < historial.length - 1) {
+                posicionHistorial++;
+
+                cargarPagina(historial[posicionHistorial]);
+            }
+
+        });
+    }
+
+    // Recargar
+
+    if (botonRecargar) {
+        botonRecargar.addEventListener("click", () => {
+            frame.src = frame.src;
+        });
+    }
+
+});
