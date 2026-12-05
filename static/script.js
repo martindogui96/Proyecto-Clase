@@ -321,3 +321,29 @@ window.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+// =================================
+// MENU LATERAL CONTRAIBLE
+// =================================
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    const botonMenu = document.getElementById("toggle-menu");
+    const body = document.getElementById("body");
+
+    if (!botonMenu || !body) return;
+
+    botonMenu.addEventListener("click", () => {
+
+        body.classList.toggle("menu-contraido");
+
+        const contraido = body.classList.contains("menu-contraido");
+
+        botonMenu.setAttribute(
+            "aria-label",
+            contraido ? "Expandir menú" : "Contraer menú"
+        );
+
+    });
+
+});

@@ -1,29 +1,36 @@
-*{
+/* =================================
+   ESTILOS GENERALES
+================================= */
+
+* {
     box-sizing: border-box;
 }
 
-body{
+body {
     font-family: Ribeye;
     margin: 0;
     padding: 0;
 }
 
-.container{
+.container {
     max-width: 1000px;
     margin: 0 auto;
 }
 
-.contenido-texto{
+.contenido-texto {
     text-align: center;
 }
 
-h1{font-size: 40px;}
-h2{font-size: 25px;}
-h3{font-size: 20px;}
-h4{font-size: 18px;}
-p{font-size: 15px;}
+h1 { font-size: 40px; }
+h2 { font-size: 25px; }
+h3 { font-size: 20px; }
+h4 { font-size: 18px; }
 
-button{
+p {
+    font-size: 15px;
+}
+
+button {
     background-color: #27a893;
     border-radius: 15px;
     padding: 10px 20px;
@@ -34,12 +41,12 @@ button{
     border: none;
 }
 
-button:hover{
+button:hover {
     background-color: #1a7364;
     cursor: pointer;
 }
 
-textarea{
+textarea {
     width: 300px;
     max-width: 400px;
     border-radius: 10px;
@@ -47,8 +54,7 @@ textarea{
     margin: 10px 0;
 }
 
-
-a{
+a {
     padding: 5px 12px;
     text-decoration: none;
     color: #000000;
@@ -56,20 +62,24 @@ a{
     font-size: 15px;
 }
 
-a:hover{
+a:hover {
     color: #27a893;
     text-decoration: underline;
     cursor: pointer;
 }
 
-header{
+/* =================================
+   HEADER
+================================= */
+
+header {
     display: flex;
     flex-direction: column;
     background-color: #98d9ce;
     align-items: center;
 }
 
-header h2{
+header h2 {
     font-weight: bold;
     color: #27a893;
     text-decoration: underline;
@@ -77,19 +87,24 @@ header h2{
     margin: 20px 25px;
 }
 
-header nav{
+header nav {
     display: flex;
     flex-direction: column;
     text-align: center;
     padding-bottom: 25px;
 }
 
-#hero{
+/* =================================
+   SECCIONES
+================================= */
+
+#hero {
     background-image: linear-gradient(
         0deg,
-         rgba(0, 0, 0, 0.5),
-          rgba(0, 0, 0, 0.5)
-    ), url('../static/img/programando.png') ;
+        rgba(0, 0, 0, 0.5),
+        rgba(0, 0, 0, 0.5)
+    ), url('../static/img/programando.png');
+
     display: flex;
     flex-direction: column;
     background-size: cover;
@@ -102,7 +117,7 @@ header nav{
     align-items: center;
 }
 
-#cursos{
+#cursos {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -111,14 +126,14 @@ header nav{
     height: 90vh;
 }
 
-#cursos img{
+#cursos img {
     display: none;
     border-radius: 15px;
     height: 200px;
     width: 350px;
 }
 
-#mis_proyectos{
+#mis_proyectos {
     background-color: #01493d;
     color: white;
     display: flex;
@@ -129,14 +144,14 @@ header nav{
     height: 90vh;
 }
 
-#mis_proyectos img{
+#mis_proyectos img {
     display: none;
     border-radius: 15px;
     height: 200px;
     width: 350px;
 }
 
-#estudios{
+#estudios {
     display: flex;
     flex-direction: column;
     text-align: center;
@@ -145,14 +160,14 @@ header nav{
     height: 90vh;
 }
 
-#estudios img{
+#estudios img {
     display: none;
     border-radius: 15px;
     height: 200px;
     width: 350px;
 }
 
-#contacta{
+#contacta {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -160,7 +175,7 @@ header nav{
     justify-content: center;
 }
 
-.contenedor-email{
+.contenedor-email {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -168,16 +183,16 @@ header nav{
     justify-content: space-between;
 }
 
-#contacta h2{
+#contacta h2 {
     margin-top: 20px;
 }
 
-#contacta form{
+#contacta form {
     text-align: left;
     max-width: 300px;
 }
 
-#contacta input{
+#contacta input {
     padding: 10px;
     margin: 10px 0;
     border-radius: 15px;
@@ -186,7 +201,11 @@ header nav{
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.login{
+/* =================================
+   LOGIN Y REGISTRO
+================================= */
+
+.login {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -194,17 +213,19 @@ header nav{
     justify-content: center;
     height: 110vh;
     color: white;
+
     background-image: linear-gradient(
         0deg,
-         rgba(0, 0, 0, 0.5),
-          rgba(0, 0, 0, 0.5)
-    ), url('../static/img/fondo-login.jpg') ;
+        rgba(0, 0, 0, 0.5),
+        rgba(0, 0, 0, 0.5)
+    ), url('../static/img/fondo-login.jpg');
+
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 }
 
-.login-form{
+.login-form {
     display: flex;
     background-color: rgba(255, 255, 255, 0.886);
     border-radius: 15px;
@@ -213,17 +234,16 @@ header nav{
     color: black;
     flex-direction: column;
     text-align: center;
-
 }
 
-.login-form input{
+.login-form input {
     border-radius: 10px;
     padding: 10px;
     border-width: 1px;
     margin-top: 20px;
 }
 
-.login-form button{
+.login-form button {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -238,13 +258,17 @@ header nav{
     display: flex;
 }
 
-.google{
+.google {
     height: 20px;
     width: 20px;
     margin: 5px;
 }
 
-#error{
+/* =================================
+   ERROR
+================================= */
+
+#error {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -252,124 +276,356 @@ header nav{
     justify-content: center;
     height: 100vh;
     color: white;
+
     background-image: linear-gradient(
         0deg,
-         rgba(0, 0, 0, 0.5),
-          rgba(0, 0, 0, 0.5)
-    ), url('../static/img/fondo.png') ;
+        rgba(0, 0, 0, 0.5),
+        rgba(0, 0, 0, 0.5)
+    ), url('../static/img/fondo.png');
+
     background-size: cover;
     background-position: center center;
 }
 
+/* =================================
+   MENU LATERAL
+================================= */
+
 #menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+
     display: flex;
     flex-direction: column;
-    padding: 20px;
+
+    width: 250px;
+    min-width: 250px;
+    height: 100vh;
+
+    padding: 12px;
+
     border-right: 1px solid #343434;
-    max-width: 400px;
-    position: fixed;
+
+    background-color: white;
+
+    overflow-x: hidden;
+    overflow-y: hidden;
+
+    flex-shrink: 0;
+
+    transition:
+        width 0.3s ease,
+        min-width 0.3s ease;
 }
 
-#menu h4{
-    margin: 0px;
-    color: #505050
-}
+/* Cabecera del menú */
 
-#icon_menu{
-    display: flex;
-    flex-direction: row;
-    margin-right: 0px;
-    margin-top: 0px;
-    justify-content: space-between;
-}
-
-#icon_menu button{
-    width: 40px;
-    height: 40px;
-    padding: 0px;
-}
-
-ul {
-    list-style: none;
-    margin: 10px;
-    padding: 0px;
-}
-
-ul img {
-    width: 20px;
-    height: 20px;
-    color: black;
-}
-
-li {
+#icon_menu {
     display: flex;
     flex-direction: row;
     align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 45px;
+
+    margin: 0 0 15px 0;
+    gap: 5px;
 }
 
-#body{
+#icon_menu a {
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+}
+
+#icon_menu h2 {
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Botón de contraer */
+
+#toggle-menu {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    padding: 8px;
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: transparent;
+    box-shadow: none;
+
+    cursor: pointer;
+}
+
+#toggle-menu:hover {
+    background-color: rgba(39, 168, 147, 0.15);
+}
+
+#toggle-menu img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+/* Títulos de categorías */
+
+#menu h4 {
+    margin: 8px 0 3px 4px;
+    padding: 0;
+
+    color: #505050;
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+/* Listas */
+
+#menu ul {
+    list-style: none;
+
+    margin: 2px 0 8px 0;
+    padding: 0;
+
+    width: 100%;
+}
+
+/* Elementos de las listas */
+
+#menu li {
     display: flex;
     flex-direction: row;
+    align-items: center;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+/* Enlaces */
+
+#menu li a {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    width: 100%;
+
+    gap: 10px;
+
+    margin: 0;
+    padding: 5px 7px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+#menu li a:hover {
+    background-color: rgba(39, 168, 147, 0.12);
+    text-decoration: none;
+}
+
+/* Iconos */
+
+#menu li img {
+    display: block;
+
+    width: 21px;
+    height: 21px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+}
+
+/* Nombres de las opciones */
+
+#menu li p.menu {
+    margin: 0;
+    padding: 0;
+
+    font-size: 14px;
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+/* =================================
+   MENU CONTRAIDO
+================================= */
+
+#body.menu-contraido #menu {
+    width: 75px;
+    min-width: 75px;
+
+    padding: 12px 8px;
+}
+
+/* Ocultar nombre de Orvian */
+
+#body.menu-contraido #icon_menu h2 {
+    display: none;
+}
+
+/* Centrar botón */
+
+#body.menu-contraido #icon_menu {
+    justify-content: center;
+}
+
+/* Ocultar categorías */
+
+#body.menu-contraido #menu h4 {
+    display: none;
+}
+
+/* Ocultar nombres */
+
+#body.menu-contraido #menu li p.menu {
+    display: none;
+}
+
+/* Centrar enlaces */
+
+#body.menu-contraido #menu li a {
+    justify-content: center;
+
+    width: 100%;
+
+    padding: 8px 0;
+    margin: 0;
+}
+
+/* Mantener iconos visibles */
+
+#body.menu-contraido #menu li img {
+    display: block;
+}
+
+/* Reducir separación entre listas */
+
+#body.menu-contraido #menu ul {
+    margin: 5px 0;
+}
+
+/* =================================
+   CONTENIDO PRINCIPAL
+================================= */
+
+#body {
+    display: flex;
+    flex-direction: row;
+
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
 }
 
 #main {
     margin-left: 250px;
     margin-top: 20px;
-    width: 100%;
-    height: 100%;
+
+    width: calc(100% - 250px);
+    min-height: 100vh;
+
     text-align: center;
     align-items: center;
     justify-content: space-between;
+
+    transition:
+        margin-left 0.3s ease,
+        width 0.3s ease;
 }
 
-.Bienvenido{
+/* Ajustar contenido cuando el menú se contrae */
+
+#body.menu-contraido #main {
+    margin-left: 75px;
+    width: calc(100% - 75px);
+}
+
+/* =================================
+   BIENVENIDA
+================================= */
+
+.Bienvenido {
     position: fixed;
     left: 45%;
     top: 20%;
+
     font-size: 50px;
+
     align-items: center;
     text-align: center;
     justify-content: center;
 }
 
-.Orvian{
+.Orvian {
     color: #27a893;
 }
 
+/* =================================
+   CHAT
+================================= */
 
-.chat{
+.chat {
     position: fixed;
+
     bottom: 30px;
     left: 30%;
+
     width: 750px;
+
     display: flex;
     flex-direction: column;
+
     text-align: center;
+
     border: 1px solid #000000;
     border-radius: 15px;
+
     padding: 10px;
+
     background-color: #ffffff;
 }
 
-.chat input{
+.chat input {
     width: 97%;
+
     border: none;
     border-radius: 10px;
+
     padding: 10px;
+
     margin-top: 5px;
     margin-left: 10px;
+
     outline: none;
     box-shadow: none;
     border-color: inherit;
 }
 
-.botones{
+.botones {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
 }
 
-#enviar{
+#enviar {
     width: 20px;
     height: 20px;
 }
@@ -378,50 +634,68 @@ li {
    MENSAJES DEL CHAT - ORVIAN
 ================================= */
 
-/* Contenedor de conversación */
 #conversacion {
     display: flex;
     flex-direction: column;
+
     gap: 14px;
     padding: 50px;
+
     overflow-y: auto;
     scroll-behavior: smooth;
+
     max-height: 475px;
 }
 
 /* Estilo general de las burbujas */
+
 .mensaje {
     display: block;
+
     width: fit-content;
     max-width: 75%;
+
     padding: 11px 16px;
+
     border-radius: 16px;
+
     font-size: 15px;
     line-height: 1.5;
+
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+
     animation: aparecerMensaje 0.2s ease;
 }
 
 /* Mensajes del usuario */
+
 .mensaje-usuario {
     align-self: flex-end;
+
     background-color: #27a893;
     color: #000000;
+
     border-bottom-right-radius: 4px;
+
     margin-left: auto;
 }
 
 /* Mensajes de Orvian */
+
 .mensaje-orvian {
     align-self: flex-start;
+
     background-color: #252b30;
     color: #f1f1f1;
+
     border-bottom-left-radius: 4px;
+
     margin-right: auto;
 }
 
-/* Animación de aparición */
+/* Animación */
+
 @keyframes aparecerMensaje {
     from {
         opacity: 0;
@@ -434,66 +708,76 @@ li {
     }
 }
 
+/* =================================
+   FOOTER
+================================= */
 
-footer{
+footer {
     background-color: #27a893;
     text-align: center;
     padding: 10px;
 }
 
-@media (min-width: 720px){
-    .contenido-texto{
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (min-width: 720px) {
+
+    .contenido-texto {
         text-align: left;
         flex: 1;
     }
 
-    .img{
+    .img {
         flex: 1;
         margin-top: 0;
         margin-left: 20px;
     }
 
-    header{
+    header {
         position: fixed;
         width: 100%;
+
         display: flex;
         flex-direction: row;
         justify-content: space-between;
+
         margin-bottom: 10px;
     }
 
-    header nav{
+    header nav {
         flex-direction: row;
         text-align: center;
-        padding-bottom: 0px;
+        padding-bottom: 0;
         padding-right: 20px;
     }
 
-    #cursos{
+    #cursos {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
     }
 
-    #cursos img{
+    #cursos img {
         display: block;
     }
 
-    #mis_proyectos{
+    #mis_proyectos {
         display: flex;
         flex-direction: row;
     }
 
-    #mis_proyectos img{
+    #mis_proyectos img {
         display: block;
     }
 
-    #estudios{
+    #estudios {
         display: flex;
         flex-direction: row;
     }
 
-    #estudios img{
+    #estudios img {
         display: block;
     }
 }
