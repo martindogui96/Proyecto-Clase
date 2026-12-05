@@ -12,43 +12,46 @@
     <nav id="menu">
         <div id="icon_menu">
             <a href=""><h2>Orvian</h2></a>
-            <button><img src="../static/img/menu.png" alt=""></button>
+            <button id="toggle-menu" class="toggle-menu" type="button" aria-label="Contraer menú"><img src="../static/img/menu.png" alt=""></button>
         </div>
         <h4>Principal</h4>
         <ul>
-            <li><img src="../static/img/chat.png"><a href="">Asistente IA</a></li>
-            <li><img src="../static/img/explorar.png"><a href="">Explorar</a></li>
-            <li><img src="../static/img/historial.png"><a href="">Historial</a></li>
+            <li><a href=""><img src="../static/img/chat.png"><p class="menu">Asistente IA</p></a></li>
+            <li><a href=""><img src="../static/img/explorar.png"><p class="menu">Explorar</p></a></li>
+            <li><a href=""><img src="../static/img/historial.png"><p class="menu">Historial</p></a></li>
         </ul>
         <h4>Desarrollo</h4>
         <ul>
-            <li><img src="../static/img/programar.png"><a href="">Programacion</a></li>
-            <li><img src="../static/img/electronica_menu.png"><a href="">Electronica</a></li>
+            <li><a href=""><img src="../static/img/programar.png"><p class="menu">Programacion</p></a></li>
+            <li><a href=""><img src="../static/img/electronica_menu.png"><p class="menu">Electronica</p></a></li>
         </ul>
         <h4>Aprendizaje</h4>
         <ul>
-            <li><img src="../static/img/cursos.png"><a href="">Cursos</a></li>
+            <li><a href=""><img src="../static/img/cursos.png"><p class="menu">Cursos</p></a></li>
         </ul>
         <h4>Configuracion</h4>
         <ul>
-            <li><img src="../static/img/configuracion.png"><a href="">Configuracion</a></li>
-            <li><img src="../static/img/cuenta.png"><a href="">Cuenta</a></li>
+            <li><a href=""><img src="../static/img/configuracion.png"><p class="menu">Configuracion</p></a></li>
+            <li><a href=""><img src="../static/img/cuenta.png"><p class="menu">Cuenta</p></a></li>
         </ul>    
     </nav>
     <main id="main">
-        <div class="Bienvenido">
-            <h1 class="Bienvenido">Bienvenido a <br><span class="Orvian">Orvian</span></h1>
-        </div>
-        <div id="conversacion"></div>
-        <div class="chat">
-            <input type="text" id="pregunta" placeholder="Pregunta a Orvian">
-            <div class="botones">
-                <button>Añadir</button>
-                <button type="button" id="boton_enviar">
-                    <img id="enviar" src="../static/img/enviar.png" alt="Enviar">
-                </button>
+        <div id="IA">
+            <div class="Bienvenido">
+                <h1 class="Bienvenido">Bienvenido a <br><span class="Orvian">Orvian</span></h1>
+            </div>
+            <div id="conversacion"></div>
+            <div class="chat">
+                <input type="text" id="pregunta" placeholder="Pregunta a Orvian">
+                <div class="botones">
+                    <button>Añadir</button>
+                    <button type="button" id="boton_enviar">
+                        <img id="enviar" src="../static/img/enviar.png" alt="Enviar">
+                    </button>
+                </div>
             </div>
         </div>
+        <div id="explorador"></div>
     </main>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="../static/script.js" defer></script>

@@ -393,7 +393,7 @@ li {
 .mensaje {
     display: block;
     width: fit-content;
-    max-width: 65%;
+    max-width: 75%;
     padding: 11px 16px;
     border-radius: 16px;
     font-size: 15px;
