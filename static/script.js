@@ -252,6 +252,12 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     async function enviarPregunta() {
+        const bienvenida = document.querySelector(".Bienvenido");
+
+        if (bienvenida) {
+            bienvenida.style.display = "none";
+        }
+
         const mensaje = pregunta.value.trim();
 
         if (!mensaje) return;

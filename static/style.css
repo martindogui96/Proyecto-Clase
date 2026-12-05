@@ -313,7 +313,8 @@ li {
 }
 
 #main {
-    margin: 20px;
+    margin-left: 250px;
+    margin-top: 20px;
     width: 100%;
     height: 100%;
     text-align: center;
@@ -335,9 +336,20 @@ li {
     color: #27a893;
 }
 
+#conversacion{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 125px;
+    margin: 50px;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
 .chat{
     position: fixed;
-    bottom: 60px;
+    bottom: 30px;
     left: 30%;
     width: 750px;
     display: flex;
