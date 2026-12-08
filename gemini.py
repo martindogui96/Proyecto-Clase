@@ -14,7 +14,7 @@ load_dotenv()
 API_KEY = os.getenv("GEMINI_API_KEY")
 
 # Configurar el modelo
-MODELO = "gemini-3.1-flash-lite"
+MODELO = "gemini-1.5-flash"
 
 URL = (
     "https://generativelanguage.googleapis.com/v1beta/models/"

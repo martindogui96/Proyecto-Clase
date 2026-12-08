@@ -720,18 +720,94 @@ header nav {
     flex-direction: column;
     text-align: left;
     overflow: hidden;
+    background-color: #ffffff;
 }
+
+/* Mostrar explorador y ocultar IA */
 
 #main.explorando {
     height: 100vh;
     min-height: 0;
-    margin-top: 0;
     overflow: hidden;
 }
 
+#main.explorando #IA {
+    display: none;
+}
+
 #main.explorando #explorador {
+    display: flex;
     height: 100%;
 }
+
+/* Barra superior del navegador */
+
+.navegador-barra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 18px;
+    background-color: #f1f3f4;
+    border-bottom: 1px solid #dadce0;
+}
+
+/* Botones del navegador */
+
+.navegador-barra button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: #333333;
+    box-shadow: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.navegador-barra button:hover {
+    background-color: #dadce0;
+}
+
+/* Botón Ir */
+
+#navegador-ir {
+    background-color: #27a893;
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#navegador-ir:hover {
+    background-color: #1a7364;
+}
+
+/* Campo de dirección */
+
+#navegador-url {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    padding: 0 15px;
+    margin: 0;
+    border: 1px solid #dadce0;
+    border-radius: 20px;
+    outline: none;
+    background-color: white;
+    font-size: 14px;
+}
+
+#navegador-url:focus {
+    border-color: #27a893;
+}
+
+/* Zona de navegación */
 
 .navegador-contenido {
     flex: 1;
