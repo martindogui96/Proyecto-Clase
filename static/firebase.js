@@ -12,8 +12,9 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 // Configuración de Orvian
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-    apiKey: "AIzaSyCMj9N9Cy1ucBlE7pp87-jLMNeOXTZA8J0M",
+    apiKey: "AIzaSyCMjN9Cy1ucBlE7pp87-jLMNeOXTZA8J0M",
     authDomain: "gen-lang-client-0010014394.firebaseapp.com",
     projectId: "gen-lang-client-0010014394",
     storageBucket: "gen-lang-client-0010014394.firebasestorage.app",
