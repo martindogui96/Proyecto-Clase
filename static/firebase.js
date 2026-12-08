@@ -1,20 +1,18 @@
-// Firebase SDK
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
     getAuth,
     GoogleAuthProvider,
     GithubAuthProvider
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+} from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-import {
-    getFirestore
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { getFirestore } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-// Configuración de Orvian
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-    apiKey: "AIzaSyCMjN9Cy1ucBlE7pp87-jLMNeOXTZA8J0M",
+    apiKey: "AIzaSyCMj9N9Cy1ucBlE7pp87-jLMNeOXTZA8J0M",
     authDomain: "gen-lang-client-0010014394.firebaseapp.com",
     projectId: "gen-lang-client-0010014394",
     storageBucket: "gen-lang-client-0010014394.firebasestorage.app",
@@ -23,17 +21,18 @@ const firebaseConfig = {
     measurementId: "G-6D050HZ8SM"
 };
 
-// Inicializar Firebase
 const app = initializeApp(firebaseConfig);
 
-// Authentication
 export const auth = getAuth(app);
-
-// Firestore
 export const db = getFirestore(app);
 
-// Proveedores
 export const googleProvider = new GoogleAuthProvider();
 export const githubProvider = new GithubAuthProvider();
 
-console.log("Firebase conectado correctamente a Orvian");
+googleProvider.setCustomParameters({
+    prompt: "select_account"
+});
+
+githubProvider.addScope("user:email");
+
+console.log("Firebase conectado a Orvian");     
