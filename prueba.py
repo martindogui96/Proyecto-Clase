@@ -1,4 +1,4 @@
-from gemini import preguntar_gemini
+rom gemini import preguntar_gemini
 
 respuesta = preguntar_gemini("Hola, ¿cómo estás?")
 
